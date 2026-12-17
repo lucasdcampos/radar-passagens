@@ -26,3 +26,11 @@ Gere o banco:
 ```
 python seed.py
 ```
+Expore para JSON:
+```
+python json_export.py
+```
+Inicie o servidor HTTP:
+```
+python -m http.server 8000
+```

@@ -1,0 +1,95 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Radar de Passagens</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            max-width: 680px;
+            margin: 40px auto;
+            padding: 0 16px;
+        }
+        .aviso {
+            margin-top: 20px;
+            padding: 14px 16px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+        .bom {
+            background: #16472a;
+            color: #6edd9c;
+        }
+        .caro {
+            background: #3d1515;
+            color: #f07171;
+        }
+        .normal {
+            background: #292828;
+            color: #d8d6d6;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            text-align: left;
+            padding: 8px 10px;
+            border-bottom: 1px solid #1d1d1d;
+        }
+    </style>
+</head>
+<body>
+    <h1>Radar de Passagens</h1>
+
+    <label for="rota">Selecione a Rota: </label>
+    <select id="rota"></select>
+
+    <div id="aviso" class="aviso"></div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Data</th>
+                <th>Menor preço (R$)</th>
+            </tr>
+        </thead>
+        <tbody id="historico"></tbody>
+    </table>
+
+    <script>
+        let rotas = [];
+
+        async function start() {
+            const res = await fetch("dados.json");
+            rotas = await res.json();
+
+            const select = document.getElementById("rota");
+            rotas.forEach((item, index) => {
+                const opt = document.createElement("option");
+                opt.value = index;
+                opt.textContent = item.rota;
+                select.appendChild(opt);
+            });
+
+            select.addEventListener("change", () => render(select.value));
+            render(0);
+        }
+
+        function render(index) {
+            const r = rotas[index];
+            const aviso = document.getElementById("aviso");
+
+            const classe = r.status === "Bom preço" ? "bom" : r.status === "Caro" ? "caro" : "normal";
+            aviso.className = `aviso ${classe}`;
+            aviso.textContent = `${r.status} - Atual: R$ ${r.preco_atual.toFixed(2)} | Média (30d): R$ ${r.media_30d.toFixed(2)}`;
+
+            const tbody = document.getElementById("historico");
+            tbody.innerHTML = r.historico
+                .map(h => `<tr><td>${h.data}</td><td>R$ ${h.preco.toFixed(2)}</td></tr>`)
+                .join("");
+        }
+
+        start();
+    </script>
+</body>
+</html>
