@@ -60,19 +60,28 @@
         let rotas = [];
 
         async function start() {
-            const res = await fetch("dados.json");
-            rotas = await res.json();
+            const aviso = document.getElementById("aviso");
+            try {
+                const res = await fetch("dados.json");
+                if (!res.ok) {
+                    throw new Error(`HTTP ${res.status}`);
+                }
+                rotas = await res.json();
 
-            const select = document.getElementById("rota");
-            rotas.forEach((item, index) => {
-                const opt = document.createElement("option");
-                opt.value = index;
-                opt.textContent = item.rota;
-                select.appendChild(opt);
-            });
+                const select = document.getElementById("rota");
+                rotas.forEach((item, index) => {
+                    const opt = document.createElement("option");
+                    opt.value = index;
+                    opt.textContent = item.rota;
+                    select.appendChild(opt);
+                });
 
-            select.addEventListener("change", () => render(select.value));
-            render(0);
+                select.addEventListener("change", () => render(select.value));
+                render(0);
+            } catch (err) {
+                aviso.className = "aviso caro";
+                aviso.textContent = "Erro ao carregar dados.json. Verifique se o arquivo existe e se a página está rodando em um servidor local.";
+            }
         }
 
         function render(index) {
