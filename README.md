@@ -20,7 +20,7 @@ O menor preço disponível na data mais recente é comparado com a média dos ú
 ## Como rodar
 Clone o repo:
 ```
-git clone https://lucasdcampos/radar-passagens/
+git clone https://github.com/lucasdcampos/radar-passagens/
 ```
 Gere o banco:
 ```
