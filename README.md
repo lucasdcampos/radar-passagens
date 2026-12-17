@@ -34,3 +34,11 @@ Inicie o servidor HTTP:
 ```
 python -m http.server 8000
 ```
+
+## Ideias e Evoluções Futuras
+
+- **Melhor dia da semana para viajar:** agrupa o histórico por dia da semana para apontar qual dia costuma ter a menor tarifa, ajudando quem tem flexibilidade de data a economizar sem analisar a tabela linha por linha.
+- **Gráfico de evolução de preços:** exibe a curva dos últimos 30 dias junto com a linha da média, facilitando visualizar rapidamente se o valor atual está em queda ou em pico antes de fechar a compra.
+- **Ranking de oportunidades entre rotas:** lista no topo da tela os destinos que estão em "Bom preço" no dia, permitindo encontrar promoções de imediato sem testar rota por rota no seletor.
+- **Alerta de queda de preço:** notifica o viajante assim que uma rota monitorada atingir pelo menos 10% abaixo da média de 30 dias, eliminando a necessidade de checar o sistema diariamente.
+- **Indicador de antecedência ideal:** compara os preços conforme a proximidade da data do voo para orientar o passageiro sobre o melhor momento para comprar ou esperar.
